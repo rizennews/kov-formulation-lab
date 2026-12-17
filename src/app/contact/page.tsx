@@ -3,6 +3,7 @@ import Image from "next/image";
 import { PageHeader } from "@/components/bands";
 import ContactForm from "@/components/contact-form";
 import { contact } from "@/data/site";
+import DistributorsMap from "@/components/distributors-map";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -144,6 +145,8 @@ export default function ContactPage() {
           </aside>
         </div>
       </section>
+
+      <DistributorsMap />
     </>
   );
 }
