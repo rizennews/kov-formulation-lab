@@ -427,6 +427,12 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
+      "Working with KOV felt like having an in-house lab team. They guided us from concept to packaging, and the final product looked and performed exactly how we imagined.",
+    name: "Selina D.",
+    role: "Skincare brand owner, Accra",
+  },
+  {
+    quote:
       "I brought them a rough idea for a body oil at a target price, and they came back with three samples within weeks. We picked one, tweaked the scent once, and the first production run sold through in under a month.",
     name: "Fiifi A.",
     role: "Brand founder, Sunyani",
