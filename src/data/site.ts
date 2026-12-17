@@ -174,6 +174,13 @@ export const products: Product[] = [
   },
 ];
 
+export type ShopVariant = {
+  label: string;
+  price: string;
+  size: string;
+  stock: number;
+};
+
 export type ShopProduct = {
   name: string;
   category: "Face" | "Hair" | "Body";
@@ -184,6 +191,10 @@ export type ShopProduct = {
   badge?: string;
   bestseller?: boolean;
   image: string;
+  images?: string[];
+  inStock?: boolean;
+  stock?: number;
+  variants?: ShopVariant[];
 };
 
 /**
@@ -221,6 +232,16 @@ export const shopProducts: ShopProduct[] = [
     badge: "New",
     bestseller: true,
     image: "/images/products/face/the-serum.webp",
+    images: [
+      "/images/products/face/the-serum.webp",
+      "/images/products/reviving-face-serum-full.jpg",
+      "/images/products/serum-dropper-mockup.jpg",
+    ],
+    stock: 18,
+    variants: [
+      { label: "30 ml", price: "GH₵ 920", size: "30 ml", stock: 18 },
+      { label: "50 ml", price: "GH₵ 1,350", size: "50 ml", stock: 7 },
+    ],
   },
   {
     name: "The Rich Eye Cream",
@@ -230,6 +251,7 @@ export const shopProducts: ShopProduct[] = [
     size: "15 ml",
     rating: 5,
     image: "/images/products/face/the-rich-eye-cream.webp",
+    inStock: false,
   },
   {
     name: "The Retinol Serum",

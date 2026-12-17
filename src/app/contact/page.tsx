@@ -132,6 +132,15 @@ export default function ContactPage() {
                 ))}
               </dl>
             </div>
+
+            <div className="mt-6 border border-mist bg-background p-6">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">Order support</p>
+              <p className="mt-3 text-sm text-muted-foreground">Need help with an existing order?</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a href="/track-order" className="text-link text-sm">Track an order</a>
+                <a href="/account/dashboard" className="text-link text-sm">Dashboard / follow-up</a>
+              </div>
+            </div>
           </aside>
         </div>
       </section>

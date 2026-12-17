@@ -5,7 +5,8 @@ import ProductCard from "@/components/product-card";
 import { CtaBand } from "@/components/bands";
 import { Button } from "@/components/ui/button";
 import CategoryTiles from "@/components/category-tiles";
-import { products, services, testimonials } from "@/data/site";
+import { services, shopProducts, testimonials } from "@/data/site";
+import { slugify } from "@/lib/shop";
 
 const reveal = (ms: number) =>
   ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -344,8 +345,8 @@ export default function Home() {
           </div>
 
           <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {products.slice(0, 4).map((product) => (
-              <ProductCard key={product.code} product={product} />
+            {shopProducts.filter((p) => p.bestseller).slice(0, 4).map((product) => (
+              <ProductCard key={product.name} product={product} />
             ))}
           </div>
         </div>

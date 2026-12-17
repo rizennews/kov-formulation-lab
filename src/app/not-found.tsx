@@ -19,6 +19,9 @@ export default function NotFound() {
           <Button variant="outline" size="lg" asChild>
             <Link href="/shop">Browse the shop</Link>
           </Button>
+          <Button variant="outline" size="lg" asChild>
+            <Link href="/track-order">Track an order</Link>
+          </Button>
         </div>
       </div>
     </section>

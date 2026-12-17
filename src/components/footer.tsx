@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { contact, nav } from "@/data/site";
 import NewsletterForm from "./newsletter-form";
+import PaymentLogos from "@/components/payment-logos";
 
 export default function Footer() {
   return (
@@ -126,9 +127,21 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-panel">
-        <div className="page flex flex-col gap-1 py-6 text-xs text-grey sm:flex-row sm:justify-between">
-          <p>&copy; 2026 KOV Formulation Laboratory. Tema, Ghana.</p>
-
+        <div className="page flex flex-col gap-4 py-6 text-xs text-grey">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/track-order" className="hover:text-sand">Track order</Link>
+            <Link href="/cart" className="hover:text-sand">Cart</Link>
+            <Link href="/compare" className="hover:text-sand">Compare</Link>
+            <Link href="/policies/shipping" className="hover:text-sand">Shipping</Link>
+            <Link href="/policies/returns" className="hover:text-sand">Returns</Link>
+            <Link href="/policies/refund" className="hover:text-sand">Refunds</Link>
+            <Link href="/policies/privacy" className="hover:text-sand">Privacy</Link>
+            <Link href="/policies/terms" className="hover:text-sand">Terms</Link>
+          </div>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; 2026 KOV Formulation Laboratory. Tema, Ghana.</p>
+            <PaymentLogos />
+          </div>
         </div>
       </div>
     </footer>

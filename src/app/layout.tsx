@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import Providers from "@/components/providers";
+import MobileBottomNav from "@/components/mobile-bottom-nav";
 
 const NewsletterPopup = dynamic(() => import("@/components/newsletter-popup"));
 const ScrollToTop = dynamic(() => import("@/components/scroll-to-top"));
@@ -110,11 +112,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <NewsletterPopup />
-        <ScrollToTop />
+        <Providers>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <NewsletterPopup />
+          <ScrollToTop />
+        </Providers>
       </body>
     </html>
   );

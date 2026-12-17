@@ -4,9 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Heart, Menu, ShoppingBag, User, X } from "lucide-react";
 import { nav } from "@/data/site";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/lib/cart";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -15,6 +16,15 @@ function isActive(pathname: string, href: string) {
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { openCart, count } = useCart();
+  const [bump, setBump] = useState(false);
+
+  useEffect(() => {
+    if (count === 0) return;
+    setBump(true);
+    const t = window.setTimeout(() => setBump(false), 350);
+    return () => window.clearTimeout(t);
+  }, [count]);
 
   useEffect(() => {
     setOpen(false);
@@ -62,23 +72,78 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
+          <Link
+            href="/wishlist"
+            aria-label="Wishlist"
+            className="flex size-10 items-center justify-center text-sand transition-colors hover:text-caramel"
+          >
+            <Heart className="size-5" />
+          </Link>
+          <Link
+            href="/account/dashboard"
+            aria-label="Account"
+            className="flex size-10 items-center justify-center text-sand transition-colors hover:text-caramel"
+          >
+            <User className="size-5" />
+          </Link>
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label={`Open cart (${count} items)`}
+            className={`relative flex size-10 items-center justify-center text-sand transition-colors hover:text-caramel ${bump ? "cart-bump text-caramel" : ""}`}
+          >
+            <ShoppingBag className="size-5" />
+            {count > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 flex min-w-5 items-center justify-center rounded-full bg-caramel px-1 text-[10px] font-semibold text-ink">
+                {count}
+              </span>
+            )}
+          </button>
           <Button asChild>
             <Link href="/contact">Request a formulation</Link>
           </Button>
         </div>
 
-        <Button
-          variant="outline-dark"
-          size="icon"
-          className="lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
-        </Button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            href="/wishlist"
+            aria-label="Wishlist"
+            className="flex size-10 items-center justify-center text-sand transition-colors hover:text-caramel"
+          >
+            <Heart className="size-5" />
+          </Link>
+          <Link
+            href="/account/dashboard"
+            aria-label="Account"
+            className="flex size-10 items-center justify-center text-sand transition-colors hover:text-caramel"
+          >
+            <User className="size-5" />
+          </Link>
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label={`Open cart (${count} items)`}
+            className={`relative flex size-10 items-center justify-center text-sand transition-colors hover:text-caramel ${bump ? "cart-bump text-caramel" : ""}`}
+          >
+            <ShoppingBag className="size-5" />
+            {count > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 flex min-w-5 items-center justify-center rounded-full bg-caramel px-1 text-[10px] font-semibold text-ink">
+                {count}
+              </span>
+            )}
+          </button>
+          <Button
+            variant="outline-dark"
+            size="icon"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
+          </Button>
+        </div>
       </div>
 
       {open && (
