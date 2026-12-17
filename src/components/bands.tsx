@@ -59,7 +59,7 @@ export function CtaBand({
           <h2 className="text-[clamp(1.2rem,4.4vw,2.15rem)] leading-[1.08] text-balance">
             {title}
           </h2>
-          <p className="mt-4 max-w-[50ch] text-ink/80">{text}</p>
+          <p className="mt-4 max-w-[50ch] text-ink/90">{text}</p>
         </div>
         <div className="md:justify-self-end">
           <Button

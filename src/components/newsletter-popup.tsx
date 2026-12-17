@@ -158,7 +158,7 @@ export default function NewsletterPopup() {
             New formulas, restocks, and stockist news, plus first word on every
             drop. Straight to your inbox.
           </p>
-          <p className="mt-4 text-[11px] leading-relaxed text-[#7d7768]">
+          <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
             By subscribing you agree to receive marketing emails from KOV
             Formulation Laboratory. Unsubscribe at any time.
           </p>
@@ -193,7 +193,7 @@ export default function NewsletterPopup() {
                     setEmail(event.target.value);
                     if (status === "error") setStatus("idle");
                   }}
-                  className="h-12 min-w-0 flex-1 bg-transparent px-4 text-sm outline-none placeholder:text-[#7d7768]"
+                  className="h-12 min-w-0 flex-1 bg-transparent px-4 text-sm outline-none placeholder:text-muted-foreground/80"
                 />
                 <button
                   type="submit"
