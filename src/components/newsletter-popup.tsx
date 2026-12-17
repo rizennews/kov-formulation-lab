@@ -4,14 +4,36 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { X } from "lucide-react";
 
-const STORAGE_KEY = "kov-newsletter-popup-seen";
+const STORAGE_KEY = "kov-newsletter-popup-seen-at";
+const DISMISS_DAYS = 30;
 
 type Status = "idle" | "error" | "success";
 
+function shouldShowPopup() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return true;
+    const seenAt = Number(raw);
+    if (!Number.isFinite(seenAt)) return true;
+    const daysSince = (Date.now() - seenAt) / (1000 * 60 * 60 * 24);
+    return daysSince >= DISMISS_DAYS;
+  } catch {
+    return true;
+  }
+}
+
+function markPopupSeen() {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(Date.now()));
+  } catch {
+    // ignore
+  }
+}
+
 /**
  * Newsletter popup, split modal: product photo left, content right.
- * Shows once per session, a few seconds after load. Dismissible via
- * close button, Esc, backdrop click, or the "No thank you" link.
+ * Shows once, then stays hidden for 30 days after dismiss/submit.
+ * Dismissible via close button, Esc, backdrop click, or "No thank you".
  */
 export default function NewsletterPopup() {
   const [open, setOpen] = useState(false);
@@ -21,13 +43,9 @@ export default function NewsletterPopup() {
   const inputRef = useRef<HTMLInputElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
-  // Show once per session, after a short delay.
+  // Show after a short delay, unless dismissed/submitted within 30 days.
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
-    } catch {
-      // sessionStorage unavailable, show anyway.
-    }
+    if (!shouldShowPopup()) return;
     const timer = window.setTimeout(() => {
       restoreFocusRef.current = document.activeElement as HTMLElement | null;
       setOpen(true);
@@ -48,12 +66,8 @@ export default function NewsletterPopup() {
   }, [open]);
 
   function close() {
+    markPopupSeen();
     setOpen(false);
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // ignore
-    }
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -88,11 +102,7 @@ export default function NewsletterPopup() {
       return;
     }
     setStatus("success");
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // ignore
-    }
+    markPopupSeen();
   }
 
   if (!open) return null;
