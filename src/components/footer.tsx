@@ -128,7 +128,7 @@ export default function Footer() {
       <div className="border-t border-panel">
         <div className="page flex flex-col gap-1 py-6 text-xs text-grey sm:flex-row sm:justify-between">
           <p>&copy; 2026 KOV Formulation Laboratory. Tema, Ghana.</p>
-          <p>{contact.addressLine1}</p>
+
         </div>
       </div>
     </footer>
