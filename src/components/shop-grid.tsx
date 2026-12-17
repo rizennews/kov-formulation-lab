@@ -172,7 +172,7 @@ export default function ShopGrid() {
                   <div className="relative aspect-[5/4] overflow-hidden bg-card">
                     <Image
                       src={product.image}
-                      alt=""
+                      alt={`${product.name} ${product.descriptor}`}
                       fill
                       sizes="(min-width: 1024px) 33vw, 50vw"
                       className="object-contain p-8 transition-transform duration-500 group-hover:scale-105 sm:p-10"

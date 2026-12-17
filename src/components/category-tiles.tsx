@@ -138,7 +138,7 @@ export default function CategoryTiles({ tiles }: { tiles: Tile[] }) {
                           <span className="relative block aspect-square overflow-hidden lg:aspect-[3/4]">
                             <Image
                               src={card.image}
-                              alt=""
+                              alt={card.name}
                               fill
                               sizes="(min-width: 1024px) 180px, 160px"
                               className={

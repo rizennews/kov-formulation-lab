@@ -135,7 +135,7 @@ export function RetailCarousel() {
               {product.image && (
                 <Image
                   src={product.image}
-                  alt=""
+                  alt={product.name}
                   fill
                   sizes="272px"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"

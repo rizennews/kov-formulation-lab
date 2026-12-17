@@ -6,6 +6,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 
 const NewsletterPopup = dynamic(() => import("@/components/newsletter-popup"));
+const ScrollToTop = dynamic(() => import("@/components/scroll-to-top"));
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -91,7 +92,10 @@ const jsonLd = {
     addressCountry: "GH",
   },
   areaServed: "Ghana",
-  sameAs: ["https://www.instagram.com/kovformulationlab/"],
+  sameAs: [
+    "https://www.instagram.com/kovformulationlab/",
+    "https://www.linkedin.com/company/kov-formulation-laboratory/",
+  ],
 };
 
 export default function RootLayout({
@@ -110,6 +114,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <NewsletterPopup />
+        <ScrollToTop />
       </body>
     </html>
   );

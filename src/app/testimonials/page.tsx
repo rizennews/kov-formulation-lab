@@ -13,6 +13,7 @@ export default function TestimonialsPage() {
   return (
     <>
       <PageHeader
+        breadcrumb
         title="What clients say"
         lead="Founders, pharmacies, and stockists on what it is like to work with the lab."
       />

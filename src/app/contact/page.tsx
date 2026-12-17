@@ -16,8 +16,12 @@ const info: [string, React.ReactNode][] = [
     "Laboratory",
     <>
       {contact.addressLine1}
-      <br />
-      {contact.addressLine2}
+      {contact.addressLine2 ? (
+        <>
+          <br />
+          {contact.addressLine2}
+        </>
+      ) : null}
     </>,
   ],
   [
@@ -56,6 +60,17 @@ const info: [string, React.ReactNode][] = [
       className="underline decoration-mist underline-offset-4 transition-colors hover:decoration-caramel"
     >
       {contact.instagramHandle}
+    </a>,
+  ],
+  [
+    "LinkedIn",
+    <a
+      href={contact.linkedinUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline decoration-mist underline-offset-4 transition-colors hover:decoration-caramel"
+    >
+      KOV Formulation Laboratory
     </a>,
   ],
   ["Visits", "By appointment"],

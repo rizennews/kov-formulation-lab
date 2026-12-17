@@ -1,6 +1,6 @@
 export const contact = {
-  addressLine1: "GT-293-9150, Numawose Road",
-  addressLine2: "Tema, Ghana",
+  addressLine1: "Tema, Ghana",
+  addressLine2: "",
   email: "info@kovformulationlab.com",
   phonePrimary: "+233 (0)53 053 3228",
   phonePrimaryHref: "tel:+233530533228",
@@ -8,6 +8,7 @@ export const contact = {
   phoneSecondaryHref: "tel:+233245466878",
   instagramHandle: "@kovformulationlab",
   instagramUrl: "https://www.instagram.com/kovformulationlab/",
+  linkedinUrl: "https://www.linkedin.com/company/kov-formulation-laboratory/",
 };
 
 /** External store, confirm this URL points at the live shop. */

@@ -34,14 +34,24 @@ export default function Footer() {
             Beauty, cosmetic and personal care laboratory in Tema, Ghana.
             Bespoke formulation, contract manufacturing, and retail skincare.
           </p>
-          <a
-            href={contact.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-block text-sm underline decoration-taupe underline-offset-4 hover:decoration-sand"
-          >
-            {contact.instagramHandle}
-          </a>
+          <div className="mt-4 flex flex-col gap-2">
+            <a
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm underline decoration-taupe underline-offset-4 hover:decoration-sand"
+            >
+              {contact.instagramHandle}
+            </a>
+            <a
+              href={contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm underline decoration-taupe underline-offset-4 hover:decoration-sand"
+            >
+              LinkedIn
+            </a>
+          </div>
         </div>
 
         <nav aria-label="Footer">
@@ -88,8 +98,12 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm text-grey">
             <li>
               {contact.addressLine1}
-              <br />
-              {contact.addressLine2}
+              {contact.addressLine2 ? (
+                <>
+                  <br />
+                  {contact.addressLine2}
+                </>
+              ) : null}
             </li>
             <li>
               <a
