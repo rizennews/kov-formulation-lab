@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn/ui semantic tokens, KOV palette
+   espresso #472000 · caramel #dea062 · warm grey #48433d · off-white #f0f0ec */
+:root {
+  --background: #f0f0ec;
+  --foreground: #472000;
+  --card: #f7f5f0;
+  --card-foreground: #472000;
+  --popover: #f7f5f0;
+  --popover-foreground: #472000;
+  --primary: #dea062;
+  --primary-foreground: #472000;
+  --secondary: #e7e2d8;
+  --secondary-foreground: #472000;
+  --muted: #e7e2d8;
+  --muted-foreground: #48433d;
+  --accent: #ead9c4;
+  --accent-foreground: #472000;
+  --destructive: #8f3416;
+  --destructive-foreground: #f7f5f0;
+  --border: #d5d0c5;
+  --input: #7d7768;
+  --ring: #472000;
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* KOV palette, main colors */
+  --color-ink: #472000; /* espresso, dark sections + text */
+  --color-brown: #48433d; /* warm grey, panels & spec sheets */
+  --color-caramel: #dea062; /* caramel, accent & buttons */
+  --color-panel: #5e4630; /* hairline on espresso */
+  --color-olive: #6f6152; /* muted label / placeholder */
+  --color-sand: #f4f1ea; /* light text & light buttons on espresso */
+  --color-taupe: #e2ddd2; /* hover / decoration on light */
+  --color-grey: #cbc5b8; /* secondary text on espresso */
+  --color-mist: #d5d0c5; /* hairline on off-white */
+
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-outfit), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #f4f1ea;
+  }
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 72rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #6f6152;
+    transition: text-decoration-color 0.15s ease;
+  }
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .on-dark .text-link {
+    text-decoration-color: #cbc5b8;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  .popup-enter {
+    animation: pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .popup-fade {
+    animation: fade 0.3s ease both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
